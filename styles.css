@@ -119,3 +119,41 @@ nav button{color:#c2d0ef}nav button:hover{color:#9dbaff}.primary{background:#456
 .mission-bond{background:linear-gradient(145deg,#f8c6d8,#e99ab9);border-color:#e77da8;color:#4b1830}
 .mission-bond .mission-symbol{color:#741b43;background:#ffe8f0;border-color:#741b43}
 @media(max-width:760px){.mission-grid{grid-template-columns:1fr}.mission-panel{padding:20px}}
+
+
+/* 人物頁：精簡列表，點擊後才展開完整介紹 */
+.person{padding:0;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.person.is-expanded{border-color:#6f91d1;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.person-trigger{display:flex;flex-direction:column;align-items:center;width:100%;padding:12px;background:transparent;border:0;color:inherit;text-align:center}
+.person-trigger .portrait{width:100%;height:210px}
+.person-trigger h3{margin:10px 0 4px;color:#e5edff}
+.character-identity-tag{display:inline-block;max-width:100%;margin-top:4px;padding:3px 10px;border:1px solid #405b91;border-radius:20px;color:#c5d5ff;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.character-open-hint{margin-top:8px;color:#91addf;font-size:10px;letter-spacing:.04em}
+.character-expanded{padding:14px 16px 18px;border-top:1px solid rgba(125,157,215,.28);background:rgba(5,13,31,.28);text-align:left}
+.character-detail-category{display:inline-block;margin:0 0 10px;padding:2px 9px;border-radius:20px;background:#1d315b;color:#c5d5ff;font-size:10px}
+.character-expanded .character-bio{color:#d2def7;font-size:13px;line-height:1.95;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:760px){.person-trigger{padding:9px}.person-trigger .portrait{height:175px}.character-expanded{padding:12px}}
+
+.person-trigger{cursor:pointer}
+.person-trigger:hover .portrait{filter:brightness(1.08)}
+.person-trigger:focus-visible{outline:2px solid #91addf;outline-offset:-3px}
+.character-open-hint{display:none}
+
+
+/* 人物詳細資料頁 */
+.person-list-card .person-trigger{height:100%;min-height:0}
+.person-list-card .portrait{overflow:hidden}
+.character-profile-head{display:grid;grid-template-columns:minmax(190px,280px) 1fr;gap:30px;align-items:center;margin:28px 0 34px;padding:24px;background:linear-gradient(135deg,#14264d,#101a35);border:1px solid #304574}
+.character-profile-portrait{height:340px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#233b70,#111d3b);color:#dce7ff;font-size:64px}
+.character-profile-portrait img{width:100%;height:100%;object-fit:contain;display:block}
+.character-profile-heading .page-title{margin:6px 0 12px}
+.character-profile-heading .sub{margin-top:16px}
+.character-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.character-info-section{padding:22px 24px;background:#101a35;border:1px solid #304574;min-height:150px}
+.character-info-section h2{font:600 19px 'Noto Serif TC';color:#c5d5ff;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #304574}
+.character-info-content{font-size:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0e8fb;min-height:48px}
+.character-info-empty{color:#7183a8;font-size:13px}
+.character-editor-group{border:1px solid #304574;padding:12px 14px 14px;margin:4px 0;background:#101a35}
+.character-editor-group legend{padding:0 8px;color:#c5d5ff;font-size:13px;font-weight:700}
+.character-editor-group label{display:block}
+@media(max-width:760px){.character-profile-head{grid-template-columns:1fr;gap:18px;padding:16px}.character-profile-portrait{height:280px}.character-info-grid{grid-template-columns:1fr}.character-info-section{padding:18px}.character-profile-heading .page-title{font-size:28px}}
