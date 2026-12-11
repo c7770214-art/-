@@ -106,7 +106,7 @@ nav button{color:#c2d0ef}nav button:hover{color:#9dbaff}.primary{background:#456
 .mission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px;align-items:start}
 .mission-panel{padding:24px 26px;border:1px solid;box-shadow:0 16px 42px #02081755;white-space:normal}
 .mission-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.mission-symbol{width:42px;height:42px;display:grid;place-items:center;font-size:25px;border:1px solid currentColor;border-radius:50%}
+.mission-symbol{width:42px;height:42px;display:grid;place-items:center;font-size:25px;line-height:1;border:1px solid currentColor;border-radius:50%;position:relative;top:-1px}
 .mission-type{font-size:11px;letter-spacing:.16em;font-weight:800}
 .mission-panel h2{font:700 22px 'Noto Serif TC';margin:0 0 16px;line-height:1.5}
 .mission-content{white-space:pre-wrap;line-height:2;font-size:14px;min-height:60px}
@@ -118,6 +118,8 @@ nav button{color:#c2d0ef}nav button:hover{color:#9dbaff}.primary{background:#456
 .mission-timed .mission-symbol{color:#fff;background:#b78326;border-color:#fff}
 .mission-bond{background:linear-gradient(145deg,#f8c6d8,#e99ab9);border-color:#e77da8;color:#4b1830}
 .mission-bond .mission-symbol{color:#741b43;background:#ffe8f0;border-color:#741b43}
+.mission-emergency{background:linear-gradient(145deg,#8f171d,#4b080d);border-color:#d6ad45;color:#f0d477}
+.mission-emergency .mission-symbol{color:#f4d77c;background:#5a0b10;border-color:#f0c75e}
 @media(max-width:760px){.mission-grid{grid-template-columns:1fr}.mission-panel{padding:20px}}
 
 
@@ -157,3 +159,6 @@ nav button{color:#c2d0ef}nav button:hover{color:#9dbaff}.primary{background:#456
 .character-editor-group legend{padding:0 8px;color:#c5d5ff;font-size:13px;font-weight:700}
 .character-editor-group label{display:block}
 @media(max-width:760px){.character-profile-head{grid-template-columns:1fr;gap:18px;padding:16px}.character-profile-portrait{height:280px}.character-info-grid{grid-template-columns:1fr}.character-info-section{padding:18px}.character-profile-heading .page-title{font-size:28px}}
+
+
+.character-editor-section{border:1px solid #304574;padding:14px;margin:12px 0;background:#101a35}.character-editor-section .character-section-fields{display:grid;grid-template-columns:1fr;gap:10px}.character-editor-section label{display:block}.character-editor-section .admin-actions{margin-top:10px;flex-wrap:wrap}.character-editor-section input,.character-editor-section textarea{width:100%;box-sizing:border-box}
