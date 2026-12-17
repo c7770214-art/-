@@ -166,3 +166,14 @@ nav button{color:#c2d0ef}nav button:hover{color:#9dbaff}.primary{background:#456
 /* CG 迴廊 */
 .cg-filter{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.cg-filter button{border:1px solid #405b91;background:#101a35;color:#c7d6f6;padding:7px 13px;border-radius:20px;font-size:12px}.cg-filter button.active{background:#456bb5;color:#fff}.cg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cg-card{background:#101a35;border:1px solid #304574;cursor:pointer;overflow:hidden;transition:.2s}.cg-card:hover{transform:translateY(-3px);border-color:#83a9ff}.cg-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1530}.cg-card-info{padding:13px}.cg-card-info h3{font:600 17px 'Noto Serif TC';margin:0 0 8px;color:#e2eaff}.cg-card-info small{color:#aab8d8}.cg-tag{display:inline-block;margin:2px 5px 2px 0;color:#a9c4ff;font-size:11px}.cg-lightbox{position:fixed;inset:0;z-index:30;background:#050a16ed;display:flex;align-items:center;justify-content:center;padding:30px;overflow:auto}.cg-lightbox.hidden{display:none}.cg-lightbox-inner{max-width:min(1100px,95vw);text-align:center;color:#e2eaff}.cg-lightbox-inner img{max-width:100%;max-height:72vh;object-fit:contain}.cg-lightbox-inner p{line-height:1.8}.cg-close{position:fixed;right:25px;top:20px;background:#18294d;color:#fff;border:1px solid #557fc9;padding:9px 14px;border-radius:4px;cursor:pointer}
 @media(max-width:760px){.cg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-lightbox{padding:16px}.cg-card-info{padding:9px}.cg-card-info h3{font-size:14px}}
+
+
+/* 章節目錄分頁 */
+.chapter-page-caption{margin:8px 0 16px;color:#91a9d4;font-size:12px;letter-spacing:.04em}
+.chapter-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 8px}
+.chapter-page-numbers{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.chapter-pagination button{min-width:38px;min-height:38px;padding:7px 11px;border:1px solid #405b91;background:#101a35;color:#c7d6f6;border-radius:4px;cursor:pointer}
+.chapter-pagination button.active{background:#456bb5;border-color:#83a9ff;color:#fff}
+.chapter-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.chapter-pagination button:focus-visible{outline:2px solid #91addf;outline-offset:2px}
+@media(max-width:600px){.chapter-pagination{gap:8px}.chapter-pagination button{min-width:34px;min-height:36px;padding:6px 9px}.chapter-page-numbers{gap:5px}}
