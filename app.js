@@ -36,7 +36,7 @@ function detail(){
  const pageNav=totalPages>1?`<nav class="chapter-pagination" aria-label="章節目錄分頁"><button class="secondary" data-chapter-page="${chapterPage-1}" ${chapterPage===1?'disabled':''}>← 上一頁</button><div class="chapter-page-numbers">${Array.from({length:totalPages},(_,i)=>i+1).map(p=>`<button class="${p===chapterPage?'active':''}" data-chapter-page="${p}" ${p===chapterPage?'aria-current="page"':''}>${p}</button>`).join('')}</div><button class="secondary" data-chapter-page="${chapterPage+1}" ${chapterPage===totalPages?'disabled':''}>下一頁 →</button></nav>`:'';
  const groups=pageItems.map(c=>`<div class="chapter-group">${entry(c)}${ch.filter(x=>x.type==='intermission'&&x.parentChapterId===c.id).map(x=>`<div class="nested-intermission">${entry(x)}</div>`).join('')}</div>`).join('');
  const looseItems=chapterPage===totalPages?loose.map(entry).join(''):'';
- return `<section class="detail-head"><div class="detail-cover"><span>${esc(n.title)}</span></div><div class="detail-profile"><p class="eyebrow">STORY PROFILE</p><h1 class="page-title">${esc(n.title)}</h1><div class="profile-tags"><span class="tag">${esc(n.genre||'重生、偶像')}</span><span class="tag">${esc(n.status||'企劃中')}</span></div><div class="novel-description">${esc(n.description||'')}</div><p class="sub">最後更新：${esc(n.updated||'未定')}</p></div></section><section class="chapter-overview"><p class="eyebrow">TABLE OF CONTENTS</p><h2 class="section-title">章節與幕間</h2><p class="chapter-page-caption">第 ${chapterPage} 頁・第 ${(chapterPage-1)*pageSize+1}～${Math.min(chapterPage*pageSize,main.length)} 章，共 ${main.length} 章</p><div class="chapter-list">${groups}${looseItems}${!main.length&&!loose.length?'<div class="empty">尚未新增章節。</div>':''}</div>${pageNav}</section>`
+ return `<section class="detail-head"><div class="detail-cover"><span>${esc(n.title)}</span></div><div class="detail-profile"><p class="eyebrow">STORY PROFILE</p><h1 class="page-title">${esc(n.title)}</h1><div class="profile-tags"><span class="tag">${esc(n.genre||'重生、偶像')}</span><span class="tag">${esc(n.status||'企劃中')}</span></div><div class="novel-description">${esc(n.description||'')}</div><p class="sub">最後更新：${esc(n.updated||'未定')}</p></div></section><section class="chapter-overview"><p class="eyebrow">TABLE OF CONTENTS</p><h2 class="section-title">章節與幕間</h2><p class="chapter-page-caption">第 ${chapterPage} 頁・顯示 ${pageItems.length+(chapterPage===totalPages?loose.length:0)} 筆內容，共 ${main.length+loose.length} 筆</p><div class="chapter-list">${groups}${looseItems}${!main.length&&!loose.length?'<div class="empty">尚未新增章節。</div>':''}</div>${pageNav}</section>`
 }
 function intermissions(){
  const chapter=data.chapters.find(x=>x.id===window.intermissionChapter);
@@ -81,3 +81,35 @@ if(!history.state||!history.state.storyAtelier){history.replaceState({...current
 window.addEventListener('popstate',e=>{if(e.state&&e.state.storyAtelier)restorePageState(e.state);else if(e.state)restorePageState(e.state);});
 function wire(){document.querySelectorAll('[data-cg-tag]').forEach(b=>b.onclick=()=>{const tag=b.dataset.cgTag;document.querySelectorAll('[data-cg-tag]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.cg-card').forEach(card=>{const g=data.cgGallery.find(x=>x.id===card.dataset.cgOpen);card.hidden=tag!=='全部'&&!(g?.tags||[]).includes(tag);});});document.querySelectorAll('[data-cg-open]').forEach(card=>card.onclick=()=>{const g=data.cgGallery.find(x=>x.id===card.dataset.cgOpen);if(!g)return;const box=document.getElementById('cgLightbox');box.querySelector('.cg-lightbox-inner').innerHTML=`<img data-cg-full alt="${esc(g.title)}"><h2>${esc(g.title)}</h2><p>${esc(g.description||'')}</p><p>${(g.tags||[]).map(t=>`<span class="cg-tag">#${esc(t)}</span>`).join(' ')}</p><p>出現人物：${(g.characters||[]).map(id=>esc(data.characters.find(c=>c.id===id)?.name||'')).filter(Boolean).join('、')}</p>`;box.querySelector('[data-cg-full]').src=g.image;box.classList.remove('hidden');});document.querySelectorAll('[data-cg-close]').forEach(b=>b.onclick=()=>document.getElementById('cgLightbox')?.classList.add('hidden'));const categoryFilter=document.getElementById('characterCategoryFilter');if(categoryFilter)categoryFilter.onchange=()=>{activeCharacterCategory=categoryFilter.value;selectedCharacterId=null;app()};document.querySelectorAll('[data-character-open]').forEach(b=>b.onclick=()=>{pushPageState();selectedCharacterId=b.dataset.characterOpen;view='characterDetail';app();window.scrollTo(0,0)});document.querySelectorAll('[data-character-list]').forEach(b=>b.onclick=()=>{view='characters';selectedCharacterId=null;history.replaceState(currentPageState(),'','#characters');app();window.scrollTo(0,0)});document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{pushPageState();view=b.dataset.view;app()});document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{pushPageState();selectedNovel=b.dataset.detail;view='detail';app()});document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{if(!b.dataset.read)return;pushPageState();window.reading=b.dataset.read;view='reader';app()});document.querySelectorAll('[data-chapter-page]').forEach(b=>b.onclick=()=>{const next=Number(b.dataset.chapterPage);if(!Number.isFinite(next)||next<1)return;chapterPage=next;app();document.querySelector('.chapter-overview')?.scrollIntoView({block:'start',behavior:'smooth'});});document.querySelectorAll('[data-intermissions]').forEach(b=>b.onclick=()=>{pushPageState();window.intermissionChapter=b.dataset.intermissions;view='intermissions';app()});document.querySelectorAll('[data-return-toc]').forEach(b=>b.onclick=()=>{pushPageState();selectedNovel=b.dataset.returnToc;view='detail';app()})}
 document.getElementById('year').textContent=new Date().getFullYear();app();
+
+// 每次進入公開網站時自動播放開場；播放期間可隨時按 SKIP。
+(function setupOpening(){
+  const overlay=document.getElementById('openingOverlay');
+  if(!overlay)return;
+  const skipPlaying=document.getElementById('openingSkipPlaying');
+  const stars=overlay.querySelector('.opening-stars');
+  // 使用固定數量的微小星點補強視差層次，不需下載額外圖片。
+  if(stars){
+    for(let i=0;i<95;i++){
+      const dot=document.createElement('i');
+      dot.className='opening-star-dot';
+      dot.style.left=((i*67.13)%100)+'%';
+      dot.style.top=((i*37.79)%100)+'%';
+      dot.style.opacity=String(.25+((i*13)%70)/100);
+      dot.style.setProperty('--twinkle',String(1.5+(i%5)*.55)+'s');
+      stars.appendChild(dot);
+    }
+  }
+  let finished=false;
+  function finish(){
+    if(finished)return;finished=true;
+    overlay.classList.remove('is-playing');overlay.classList.add('is-hidden');
+    window.setTimeout(()=>overlay.remove(),1000);
+  }
+  skipPlaying?.addEventListener('click',finish);
+  // 支援 Escape 鍵快速跳過。
+  overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finish();}});
+  // 直接啟動動畫，SKIP 按鈕在播放期間固定顯示於右上角。
+  overlay.classList.add('is-playing');
+  window.setTimeout(finish,7900);
+})();
