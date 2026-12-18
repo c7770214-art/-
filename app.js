@@ -99,7 +99,8 @@ document.getElementById('year').textContent=new Date().getFullYear();app();
       dot.style.setProperty('--twinkle',String(1.5+(i%5)*.55)+'s');
       dot.style.setProperty('--streak-size',String(1+(i%4))+'px');
       dot.style.setProperty('--streak-duration',String(1.45+(i%7)*.22)+'s');
-      dot.style.setProperty('--streak-delay',String(.85+(i%13)*.085)+'s');
+      dot.style.setProperty('--streak-delay',String(.7+(i%13)*.075)+'s');
+      dot.style.setProperty('--streak-angle',String((i*137.5)%360)+'deg');
       stars.appendChild(dot);
     }
   }
@@ -114,5 +115,5 @@ document.getElementById('year').textContent=new Date().getFullYear();app();
   overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finish();}});
   // 直接啟動動畫，SKIP 按鈕在播放期間固定顯示於右上角。
   overlay.classList.add('is-playing');
-  window.setTimeout(finish,7900);
+  window.setTimeout(finish,8500);
 })();
