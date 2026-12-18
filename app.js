@@ -97,6 +97,9 @@ document.getElementById('year').textContent=new Date().getFullYear();app();
       dot.style.top=((i*37.79)%100)+'%';
       dot.style.opacity=String(.25+((i*13)%70)/100);
       dot.style.setProperty('--twinkle',String(1.5+(i%5)*.55)+'s');
+      dot.style.setProperty('--streak-size',String(1+(i%4))+'px');
+      dot.style.setProperty('--streak-duration',String(1.45+(i%7)*.22)+'s');
+      dot.style.setProperty('--streak-delay',String(.85+(i%13)*.085)+'s');
       stars.appendChild(dot);
     }
   }
